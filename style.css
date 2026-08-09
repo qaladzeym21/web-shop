@@ -78,9 +78,11 @@ body {
     border-radius: 8px;
     overflow: hidden;
     border: 1px solid #e2e8f0;
+    z-index: 1001;
 }
 
-.categories-dropdown:hover .categories-menu {
+/* پیشاندانی لیستەکە بە کڵاسی active (بۆ کلیک کردن) */
+.categories-dropdown.active .categories-menu {
     display: block;
 }
 
@@ -99,7 +101,7 @@ body {
     color: #2563eb;
 }
 
-/* Social Media Links (Instagram & TikTok) */
+/* Social Media Links */
 .social-links {
     display: flex;
     align-items: center;
@@ -270,7 +272,7 @@ body {
     background-color: #128c7e;
 }
 
-/* --- Responsive Design --- */
+/* --- Responsive Design (تایبەت بە مۆبایل) --- */
 @media (max-width: 768px) {
     .navbar {
         flex-direction: column;
@@ -294,5 +296,41 @@ body {
 
     .search-box input {
         width: 100%;
+    }
+
+    .container {
+        padding: 0 10px;
+        margin: 15px auto;
+    }
+
+    /* کردنە دوو ڕیز لەسەر شاشەی مۆبایل */
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px; /* کەمکردنەوەی مەودای نێوان بەرهەمەکان بۆ جێبوونەوەی باشتر */
+    }
+
+    .product-card {
+        padding: 10px; /* کەمتکردنەوەی پادینگی ناو کارتەکە */
+    }
+
+    .product-card img {
+        height: 130px; /* کەمکردنەوەی بەرزی ڕەسمەکە بۆ مۆبایل */
+    }
+
+    .product-title {
+        font-size: 13px; /* بچووککردنەوەی فۆنتی ناونیشان بۆ ڕێگری لە شێوانی ڕیزبەندی */
+    }
+
+    .category {
+        font-size: 11px;
+    }
+
+    .original-price {
+        font-size: 15px;
+    }
+
+    .whatsapp-btn {
+        padding: 8px 5px;
+        font-size: 12px;
     }
 }

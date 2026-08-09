@@ -9,13 +9,13 @@ document.addEventListener('DOMContentLoaded', function () {
         // لەکاتی کلیک لەسەر دوگمەی پۆلێنەکان
         categoriesBtn.addEventListener('click', function (e) {
             e.stopPropagation();
-            categoriesDropdown.classList.toggle('open');
+            categoriesDropdown.classList.toggle('active'); // گۆڕدرا لە open بۆ active
         });
 
         // بە کلیک لە دەرەوەی لێستەکە دایدەخاتەوە
         document.addEventListener('click', function (e) {
             if (!categoriesDropdown.contains(e.target)) {
-                categoriesDropdown.classList.remove('open');
+                categoriesDropdown.classList.remove('active'); // گۆڕدرا لە open بۆ active
             }
         });
     }
@@ -31,8 +31,11 @@ document.addEventListener('DOMContentLoaded', function () {
         const query = searchInput.value.toLowerCase().trim();
 
         productCards.forEach(card => {
-            const title = card.querySelector('.product-title') ? card.querySelector('.product-title').innerText.toLowerCase() : '';
-            const category = card.querySelector('.category') ? card.querySelector('.category').innerText.toLowerCase() : '';
+            const titleElement = card.querySelector('.product-title');
+            const categoryElement = card.querySelector('.category');
+
+            const title = titleElement ? titleElement.innerText.toLowerCase() : '';
+            const category = categoryElement ? categoryElement.innerText.toLowerCase() : '';
 
             // ئەگەر ناونیشان یان بەشی بەرهەمەکە لە گەڕانەکەدا هەبوو، نیشانی بدە
             if (title.includes(query) || category.includes(query)) {
